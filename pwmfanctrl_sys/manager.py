@@ -81,7 +81,7 @@ class PWMFanCtrlSys:
         fan_frequency = int(1 / (period * 1e-9)) # Convert period to frequency in Hz
 
         self._logger.info(f"Current PWM settings on chip '{pwm_chip}', channel {pwm_channel}:")
-        self._logger.info(f"Speed: {fan_speed:.2f}%, Frequency: {fan_frequency}Hz")
+        self._logger.info(f"Speed: {fan_speed}%, Frequency: {fan_frequency}Hz")
         
     def read_tach_value(self, gpio_pin: int) -> None:
         """Read the current tachometer value for the fan."""
@@ -95,7 +95,7 @@ class PWMFanCtrlSys:
             self._logger.error(f"Failed to read tachometer value: {e}")
             return
         
-        self._logger.info(f"Fan speec: {rpm:.2f} RPM from GPIO pin {gpio_pin}.")
+        self._logger.info(f"Fan speed: {rpm:.2f} RPM from GPIO pin {gpio_pin}.")
             
         
     def initialize(self) -> None:
