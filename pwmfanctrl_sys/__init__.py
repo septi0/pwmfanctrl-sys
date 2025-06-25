@@ -29,7 +29,7 @@ def main():
     
     read_tach_parser = subparsers.add_parser('read-tach', help='Read the current tachometer value for the fan')
     
-    read_tach_parser.add_argument('--gpio-pin', dest='gpio_pin', type=int, help='Set the GPIO pin to read the tachometer value from')
+    read_tach_parser.add_argument('--gpio-pin', dest='gpio_pin', type=int, required=True, help='Set the GPIO pin to read the tachometer value from')
     
     initialize_parser = subparsers.add_parser('initialize', help='(re)initialize the fan with the last set data')
     
@@ -42,8 +42,17 @@ def main():
     if args.command == 'set':
         data = {}
         
-        for arg in ['fan_speed', 'fan_frequency', 'pwm_chip', 'pwm_channel']:
+        value_set = False
+        params = ['fan_speed', 'fan_frequency', 'pwm_chip', 'pwm_channel']
+        
+        for arg in params:
             data[arg] = getattr(args, arg)
+            
+            if data[arg] is not None:
+                value_set = True
+                
+        if not value_set:
+            parser.error("At least one of " + ', '.join(params) + " must be set.")
         
         pwmfanctrl_sys.set_data(**data)
     elif args.command == 'initialize':
