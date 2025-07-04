@@ -112,10 +112,10 @@ class PWMFanCtrlSys:
         duty_cycle = int(fan_speed / 100 * period) # Convert speed percentage to duty cycle in nanoseconds
         
         try:
-            pwm.enable()
             pwm.set_period(period)
             pwm.set_duty_cycle(duty_cycle)
             pwm.set_polarity('normal')
+            pwm.enable()
         except Exception as e:
             self._logger.error(f"Failed to initialize fan: {e}")
             return
