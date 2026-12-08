@@ -23,7 +23,7 @@ pwmfanctrl-sys initialize # apply the saved settings (what the service runs)
 pwmfanctrl-sys read-pwm # show the current speed and frequency
 pwmfanctrl-sys read-tach --gpio-pin 17 # measure RPM for 3 seconds
 pwmfanctrl-sys reset # back to the defaults and apply them
-pwmfanctrl-sys release # disable the channel and clear the settings
+pwmfanctrl-sys release # disable the channel and clear the settings, stays released after a reboot until set or reset
 ```
 
 Defaults: 100% speed, 25 kHz, `pwmchip0`, channel 0.

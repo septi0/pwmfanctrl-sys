@@ -45,6 +45,7 @@ class PWMFanCtrlSys:
                 db['pwm_chip'] = pwm_chip
             if pwm_channel is not None:
                 db['pwm_channel'] = pwm_channel
+            db.pop('released', None)
 
         self._logger.info("Settings saved successfully.")
 
@@ -104,6 +105,13 @@ class PWMFanCtrlSys:
         return True
 
     def initialize(self) -> bool:
+        with shelve.open(self._shelve_file) as db:
+            released = db.get('released', False)
+
+        if released:
+            self._logger.info("Fan control is released, nothing to initialize. Use set or reset to take it back.")
+            return True
+
         settings = self._get_settings()
         fan_speed = settings['fan_speed']
         fan_frequency = settings['fan_frequency']
@@ -143,9 +151,10 @@ class PWMFanCtrlSys:
             self._logger.error(f"Failed to release fan control: {e}")
             return False
 
-        # clear the shelve data
+        # clear the settings and remember the release, so initialize at boot doesn't take the fan back
         with shelve.open(self._shelve_file, writeback=True) as db:
             db.clear()
+            db['released'] = True
 
         self._logger.info("Fan control released. System can manage the fan now.")
 
