@@ -5,7 +5,7 @@ from typing import TextIO, Generator
 __all__ = ['SysGPIO', 'SysGPIOError']
 
 class SysGPIOError(Exception):
-    """Base class for SysPWM exceptions."""
+    """Base class for SysGPIO exceptions."""
     pass
 
 class SysGPIO:
@@ -73,12 +73,11 @@ class SysGPIO:
         
         try:
             f = open(path, 'r+')
-            
-            yield f
         except IOError as e:
-            raise SysGPIOError(f'Failed to read from {path}: {e}') from e
-        finally:
-            f.close()
+            raise SysGPIOError(f'Failed to open {path}: {e}') from e
+
+        with f:
+            yield f
     
     def _ensure_pin_exists(self) -> None:
         if not os.path.exists(self._pin_path):

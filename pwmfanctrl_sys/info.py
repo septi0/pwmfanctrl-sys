@@ -1,7 +1,3 @@
 __app_name__ = "pwmfanctrl-sys"
-__package_name__ = "pwmfanctrl-sys"
+__version__ = "1.1.0"
 __description__ = "PWM Fan controller based on sysfs"
-__author__ = "Septimiu Ujica"
-__author_email__ = "hellp@septi.ro"
-__author_url__ = "https://www.septi.ro"
-__license__ = "GPLv3"

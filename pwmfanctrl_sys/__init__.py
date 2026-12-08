@@ -1,12 +1,7 @@
 import sys
-import os
 import argparse
 from pwmfanctrl_sys.manager import PWMFanCtrlSys
-from pwmfanctrl_sys.info import __app_name__, __description__, __author__, __author_email__, __author_url__, __license__
-
-__version__ = ''
-with open(os.path.join(os.path.dirname(__file__), 'VERSION'), 'r') as f:
-    __version__ = f.read().strip()
+from pwmfanctrl_sys.info import __app_name__, __version__, __description__
 
 def main():
     # get args from command line
@@ -54,18 +49,19 @@ def main():
         if not value_set:
             parser.error("At least one of " + ', '.join(params) + " must be set.")
         
-        pwmfanctrl_sys.set_data(**data)
+        ok = pwmfanctrl_sys.set_data(**data)
     elif args.command == 'initialize':
-        pwmfanctrl_sys.initialize()
+        ok = pwmfanctrl_sys.initialize()
     elif args.command == 'reset':
-        pwmfanctrl_sys.reset_data()
+        ok = pwmfanctrl_sys.reset_data()
     elif args.command == 'read-pwm':
-        pwmfanctrl_sys.read_PWM_values()
+        ok = pwmfanctrl_sys.read_PWM_values()
     elif args.command == 'read-tach':
-        pwmfanctrl_sys.read_tach_value(args.gpio_pin)
+        ok = pwmfanctrl_sys.read_tach_value(args.gpio_pin)
     elif args.command == 'release':
-        pwmfanctrl_sys.release()
+        ok = pwmfanctrl_sys.release()
     else:
         parser.print_help()
+        ok = True
 
-    sys.exit(0)
+    sys.exit(0 if ok else 1)

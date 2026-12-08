@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pwmfanctrl-sys"
+dynamic = ["version"]
+description = "PWM Fan controller based on sysfs"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Septimiu Ujica", email = "hello@septi.ro" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://www.septi.ro"
+
+[project.scripts]
+pwmfanctrl-sys = "pwmfanctrl_sys:main"
+
+[tool.setuptools.dynamic]
+# the version lives in pwmfanctrl_sys/info.py, which the app also reads for --version
+version = { attr = "pwmfanctrl_sys.info.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["pwmfanctrl_sys*"]
