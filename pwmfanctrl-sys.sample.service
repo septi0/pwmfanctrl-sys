@@ -6,7 +6,7 @@ Type=oneshot
 RemainAfterExit=yes
 User=root
 Group=root
-ExecStart=/usr/bin/pwmfanctrl-sys initialize
+ExecStart=/opt/pwmfanctrl-sys/bin/pwmfanctrl-sys initialize
 
 [Install]
 WantedBy=multi-user.target

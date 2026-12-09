@@ -167,7 +167,7 @@ class PWMFanCtrlSys:
     
     def _get_shelve_filepath(self) -> str:
         if os.getuid() == 0:
-            filepath = '/var/lib/pwmfanctrl-sys/data.db'
+            filepath = '/var/opt/pwmfanctrl-sys/data.db'
         else:
             filepath = os.path.expanduser('~/.pwmfanctrl-sys/data.db')
         

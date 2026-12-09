@@ -4,13 +4,20 @@ Sets a fixed PWM fan speed through the Linux sysfs PWM interface (`/sys/class/pw
 
 ## Install
 
-From a checkout of this repository:
+On Debian or Ubuntu: `apt install python3-venv`. Then, from a checkout of this repository:
 
 ```bash
-pip install .
+python3 -m venv /opt/pwmfanctrl-sys
+/opt/pwmfanctrl-sys/bin/pip install .
+ln -s /opt/pwmfanctrl-sys/bin/pwmfanctrl-sys /usr/local/bin/pwmfanctrl-sys
 ```
 
-To apply the saved settings at boot, copy `pwmfanctrl-sys.sample.service` to `/etc/systemd/system/pwmfanctrl-sys.service`, adjust `ExecStart` to where the command is installed, then enable it.
+To apply the saved settings at boot, copy [pwmfanctrl-sys.sample.service](pwmfanctrl-sys.sample.service) to `/etc/systemd/system/pwmfanctrl-sys.service`, then:
+
+```bash
+systemctl daemon-reload
+systemctl enable --now pwmfanctrl-sys
+```
 
 ## Usage
 
@@ -28,6 +35,6 @@ pwmfanctrl-sys release # disable the channel and clear the settings, stays relea
 
 Defaults: 100% speed, 25 kHz, `pwmchip0`, channel 0.
 
-Settings are saved in `/var/lib/pwmfanctrl-sys/data.db` when run as root, otherwise in `~/.pwmfanctrl-sys/data.db`.
+Settings are saved in `/var/opt/pwmfanctrl-sys/data.db` when run as root, otherwise in `~/.pwmfanctrl-sys/data.db`.
 
 Commands exit with 1 when they fail, so a failed `initialize` shows up as a failed service.
