@@ -4,11 +4,11 @@ Sets a fixed PWM fan speed through the Linux sysfs PWM interface (`/sys/class/pw
 
 ## Install
 
-On Debian or Ubuntu: `apt install python3-venv`. Then, from a checkout of this repository:
+On Debian or Ubuntu: `apt install python3-venv`. Then:
 
 ```bash
 python3 -m venv /opt/pwmfanctrl-sys
-/opt/pwmfanctrl-sys/bin/pip install .
+/opt/pwmfanctrl-sys/bin/pip install git+https://github.com/septi0/pwmfanctrl-sys.git@v1.2.0
 ln -s /opt/pwmfanctrl-sys/bin/pwmfanctrl-sys /usr/local/bin/pwmfanctrl-sys
 ```
 
@@ -38,3 +38,11 @@ Defaults: 100% speed, 25 kHz, `pwmchip0`, channel 0.
 Settings are saved in `/var/opt/pwmfanctrl-sys/data.db` when run as root, otherwise in `~/.pwmfanctrl-sys/data.db`.
 
 Commands exit with 1 when they fail, so a failed `initialize` shows up as a failed service.
+
+## Disclaimer
+
+This software is provided as is, without any warranty. Use at your own risk. The author is not responsible for any damage caused by this software.
+
+## License
+
+This software is licensed under the GNU GPL v3 or later. See the LICENSE file for more information.

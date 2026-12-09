@@ -18,7 +18,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://www.septi.ro"
+Homepage = "https://github.com/septi0/pwmfanctrl-sys"
 
 [project.scripts]
 pwmfanctrl-sys = "pwmfanctrl_sys:main"
