@@ -124,8 +124,9 @@ class PWMFanCtrlSys:
         duty_cycle = int(fan_speed / 100 * period) # Convert speed percentage to duty cycle in nanoseconds
 
         try:
-            # the kernel rejects a period shorter than the current duty cycle, so clear it first
-            pwm.set_duty_cycle(0)
+            # the kernel rejects a period shorter than the current duty cycle, and any duty cycle while the period is 0
+            if pwm.get_duty_cycle() > period:
+                pwm.set_duty_cycle(0)
             pwm.set_period(period)
             pwm.set_duty_cycle(duty_cycle)
             pwm.set_polarity('normal')
